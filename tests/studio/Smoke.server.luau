@@ -1,0 +1,41 @@
+--!strict
+-- SPDX-License-Identifier: MIT
+-- Build studio-tests.project.json and press Play. Never put this script in a live experience.
+local RunService = game:GetService("RunService")
+assert(RunService:IsStudio(), "Studio smoke test only")
+local Players = game:GetService("Players")
+local ServerScriptService = game:GetService("ServerScriptService")
+local Network = require(ServerScriptService.DevKitServices.Network)
+local ProfileStore = require(ServerScriptService.DevKitServices.ProfileStore)
+local World = require(ServerScriptService.DevKitServices.World)
+local Progression = require(ServerScriptService.DevKitServices.Progression)
+local network = Network.new()
+local store = ProfileStore.new(false)
+local progression = Progression.new(store, network)
+local world = World.demo(workspace)
+assert(world:FindFirstChild("DevKitMaze"), "maze missing")
+assert(world:FindFirstChild("DevKitTerrain"), "terrain missing")
+local processed = 0
+network:register("validate", {n = {kind = "number", min = 1, max = 9, integer = true}}, 2, 0, function(player, payload)
+    processed += 1
+    network:send(player, "ack", {n = payload.n})
+end)
+local player = Players:GetPlayers()[1] or Players.PlayerAdded:Wait()
+assert(store:load(player), "memory profile failed")
+progression:initialize(player)
+local data = store:get(player)
+assert(data and data.inventory.items.trainingBlade == 1)
+for _ = 1, 5 do progression:hit(player) end
+assert(data.quests.training.count == 5)
+network:register("ready", {}, 3, 1, function(readyPlayer)
+    if readyPlayer == player then network:send(player, "test", {}) end
+end)
+task.wait(8)
+assert(processed == 2, string.format("expected 2 valid requests, got %d", processed))
+assert(network.rejected >= 3, "expected rejected payloads and rate limits")
+assert(store:release(player), "memory release failed")
+assert(store:get(player) == nil, "profile not released")
+print("[DevKit] Studio server smoke PASS")
+network:destroy()
+world:Destroy()
+store:shutdown()

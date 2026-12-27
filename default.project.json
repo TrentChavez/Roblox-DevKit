@@ -1,0 +1,9 @@
+{
+  "name": "Roblox-DevKit",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "DevKit": { "$path": "src/Shared" } },
+    "ServerScriptService": { "DevKitServer": { "$path": "src/Server" } },
+    "StarterPlayer": { "StarterPlayerScripts": { "DevKitClient": { "$path": "src/Client" } } }
+  }
+}

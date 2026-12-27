@@ -1,0 +1,17 @@
+name: Verify DevKit
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install checksum-pinned tools
+        run: python3 scripts/install_tools.py
+      - name: Audit, compile, analyze, test and build
+        run: bash scripts/check.sh

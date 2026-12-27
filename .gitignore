@@ -1,0 +1,11 @@
+/build/
+/.tools/
+/sourcemap.json
+/coverage.out
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+.DS_Store
+.vscode/
+__pycache__/

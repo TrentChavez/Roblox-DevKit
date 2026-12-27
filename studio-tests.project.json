@@ -1,0 +1,12 @@
+{
+  "name": "Roblox-DevKit-Studio-Smoke",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "DevKit": { "$path": "src/Shared" } },
+    "ServerScriptService": {
+      "DevKitServices": { "$path": "src/Server/Services" },
+      "DevKitSmoke": { "$path": "tests/studio/Smoke.server.luau" }
+    },
+    "StarterPlayer": { "StarterPlayerScripts": { "DevKitSmoke": { "$path": "tests/studio/Smoke.client.luau" } } }
+  }
+}
