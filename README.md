@@ -108,3 +108,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports, testing improvements, new m
 All newly authored source and documentation are intended for MIT distribution, with the standard notice in [LICENSE](LICENSE). No third-party runtime code, Roblox marketplace assets, licensed music, or proprietary game material is bundled. Standard algorithms are implemented independently. Development tools are not redistributed; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Roblox is a trademark of its respective owner. The project is an independent community toolkit and does not imply endorsement or affiliation.
+
+## First-run troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Rojo cannot build the demo | Run the build command from the repository root and confirm that `default.project.json` is present. Check that the installed Rojo version is compatible with the locked toolchain. |
+| Studio opens an empty place | Confirm that you opened the generated demo file, then press Play to allow the runtime world generator to execute. Check the Studio Output window for errors. |
+| CLI checks pass but the demo fails in Studio | CLI tests do not exercise the Roblox engine. Build and run the Studio smoke-test place and capture the first relevant error from Output. |
+| Player progress disappears between sessions | Persistence is deliberately disabled in the preview; see the player-data and security documentation before enabling it in a separate test experience. |
+
+When opening a bug report, include the commit or tag, operating system, Studio and Rojo versions, reproduction steps, expected and actual results, and relevant sanitized error output. Never include access tokens, private player data, or credentials.
